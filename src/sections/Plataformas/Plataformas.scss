@@ -1,0 +1,94 @@
+// src/sections/Plataformas/Plataformas.scss
+@import '../../styles/abstracts/variables';
+@import '../../styles/abstracts/mixins';
+
+.plataformas {
+  padding: 10rem 0;
+  background-color: $white;
+  position: relative;
+
+  &__header {
+    text-align: center;
+    margin-bottom: 10rem;
+  }
+
+  &__title {
+    font-family: $font-primary;
+    font-size: 2rem;
+    font-weight: map-get($visby-weights, 'regular');
+    letter-spacing: 0.1em;
+    color: $black;
+    padding: 1rem 3rem;
+    border: 2px solid $black;
+    border-radius: 50px;
+    display: inline-block;
+    text-transform: uppercase;
+    background-color: transparent;
+  }
+
+  &__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @include responsive(tablet) {
+      gap: 8rem;
+      max-width: 900px;
+    }
+
+    @include responsive(mobile) {
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      max-width: 500px;
+    }
+  }
+
+  &__column {
+    &--left {
+      text-align: right;
+      
+      @include responsive(mobile) {
+        text-align: left;
+      }
+    }
+
+    &--right {
+      text-align: left;
+    }
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  &__item {
+    font-family: $font-primary;
+    font-size: 2.4rem;
+    font-weight: map-get($visby-weights, 'light');
+    color: $black;
+    line-height: 1.4;
+    margin-bottom: 2rem;
+    letter-spacing: 0.01em;
+    opacity: 0; // Para animación
+    transition: opacity $transition-base;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    @include responsive(tablet) {
+      font-size: 2.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    @include responsive(mobile) {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+}

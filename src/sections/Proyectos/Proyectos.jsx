@@ -4,29 +4,14 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProjectModal from '../../components/ProjectModal';
 import {
-  astonMartinLogoBlanco,
-  lamborghiniLogoBlanco,
-  yvesRocherBlanco
+  volvoLogoBlanco,
+  volvoLogoNegro
 } from '../../assets/images/logo';
 import {
-  astonMartinHALO1,
-  astonMartinHALO2,
-  astonMartinHALO3,
-  astonMartinHALO4,
-  astonMartinHALO5,
-  astonMartinHALO6,
-  astonMartinPortadaHALO,
-  lamborghiniHALO1,
-  lamborghiniHALO2,
-  lamborghiniHALO3,
-  lamborghiniHALO4,
-  lamborghiniHALO5,
-  lamborghiniHALO6,
-  lamborghiniPortadaHALO,
-  yvesRocherHALO1,
-  yvesRocherHALO2,
-  yvesRocherHALO3,
-  yvesRocherHALO4
+  volvoHUNT1,
+  volvoHUNT2,
+  volvoHUNT3,
+  volvoHUNT4
 } from '../../assets/images/projects';
 import './Proyectos.scss';
 
@@ -41,50 +26,19 @@ const Proyectos = () => {
 
   const projects = [
     {
-      id: 'aston-martin',
-      name: 'Aston Martin',
-      logo: astonMartinLogoBlanco,
-      image: astonMartinPortadaHALO,
+      id: 'volvo',
+      name: 'Volvo',
+      logo: volvoLogoBlanco,
+      logoNegro: volvoLogoNegro,
+      image: volvoHUNT1, // Imagen de portada
       galleryImages: [
-        astonMartinHALO1,
-        astonMartinHALO2,
-        astonMartinHALO3,
-        astonMartinHALO4,
-        astonMartinHALO5,
-        astonMartinHALO6
+        volvoHUNT1,
+        volvoHUNT2,
+        volvoHUNT3,
+        volvoHUNT4
       ],
-      description: 'Colaboramos con Aston Martin en la creación de contenido audiovisual exclusivo para el lanzamiento de sus modelos de lujo, capturando la esencia británica y la elegancia atemporal de la marca.',
-      brandColor: '#003E2F'
-    },
-    {
-      id: 'lamborghini',
-      name: 'Lamborghini',
-      logo: lamborghiniLogoBlanco,
-      image: lamborghiniPortadaHALO,
-      galleryImages: [
-        lamborghiniHALO1,
-        lamborghiniHALO2,
-        lamborghiniHALO3,
-        lamborghiniHALO4,
-        lamborghiniHALO5,
-        lamborghiniHALO6
-      ],
-      description: 'Contenido audiovisual de ultra lujo para Lamborghini, capturando la exclusividad, el diseño italiano y la experiencia única de conducir estos súper deportivos.',
-      brandColor: '#000000'
-    },
-    {
-      id: 'yves-rocher',
-      name: 'Yves Rocher',
-      logo: yvesRocherBlanco,
-      image: yvesRocherHALO1,
-      galleryImages: [
-        yvesRocherHALO1,
-        yvesRocherHALO2,
-        yvesRocherHALO3,
-        yvesRocherHALO4
-      ],
-      description: 'Producción de contenido natural y fresco para Yves Rocher, comunicando los valores de belleza botánica y sustentabilidad de la marca francesa.',
-      brandColor: '#7FB539'
+      description: 'Campaña integral de medios OOH para Volvo, maximizando el impacto de marca en puntos estratégicos de la ciudad.',
+      brandColor: '#003057'
     }
   ];
 
@@ -104,20 +58,6 @@ const Proyectos = () => {
         }
       );
 
-      // Line animation
-      gsap.fromTo('.proyectos__line',
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          duration: 1.5,
-          ease: 'power2.inOut',
-          scrollTrigger: {
-            trigger: '.proyectos__line',
-            start: 'top 80%'
-          }
-        }
-      );
-
       // Carousel animation
       gsap.fromTo('.proyectos__carousel',
         { opacity: 0, y: 50 },
@@ -125,7 +65,7 @@ const Proyectos = () => {
           opacity: 1,
           y: 0,
           duration: 1,
-          delay: 0.5,
+          delay: 0.3,
           scrollTrigger: {
             trigger: '.proyectos__carousel',
             start: 'top 80%'
@@ -142,7 +82,7 @@ const Proyectos = () => {
           duration: 0.6,
           stagger: 0.1,
           ease: 'power3.out',
-          delay: 0.8,
+          delay: 0.5,
           scrollTrigger: {
             trigger: '.proyectos__brands',
             start: 'top 80%'
@@ -169,11 +109,10 @@ const Proyectos = () => {
       <div className="container">
         <div className="proyectos__header">
           <h2 className="proyectos__title" ref={titleRef}>PROYECTOS</h2>
-          <div className="proyectos__line"></div>
         </div>
 
         <div className="proyectos__carousel" ref={carouselRef}>
-          <div className="proyectos__brands">
+          <div className="proyectos__brands proyectos__brands--single">
             {projects.map((project) => (
               <div
                 key={project.id}

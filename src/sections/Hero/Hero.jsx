@@ -1,19 +1,17 @@
 // src/sections/Hero/Hero.jsx
 import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
-import { useLanguage } from '../../contexts/LanguageContext';
-import { haloLogoBlanco } from '../../assets/images/logo';
+import { huntLogoBlanco } from '../../assets/images/logo';
 import { honorVideo } from '../../assets/videos';
 import './Hero.scss';
 
 const Hero = () => {
-  const { t } = useLanguage();
   const heroRef = useRef(null);
 
   useEffect(() => {
     const tl = gsap.timeline({ delay: 0.5 });
 
-    // Animate HALO logo
+    // Animate HUNT logo
     tl.fromTo('.hero__logo',
       { 
         opacity: 0,
@@ -53,11 +51,11 @@ const Hero = () => {
       <div className="hero__content container">
         <div className="hero__text-container">
           <img 
-            src={haloLogoBlanco} 
-            alt="HALO" 
+            src={huntLogoBlanco} 
+            alt="HUNT" 
             className="hero__logo"
           />
-          <p className="hero__subtitle">{t('hero.subtitle')}</p>
+          <p className="hero__subtitle">Experiencia de Medios</p>
         </div>
       </div>
 

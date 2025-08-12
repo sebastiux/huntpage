@@ -14,72 +14,58 @@
 
   &__title {
     font-family: $font-primary;
-    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-size: 2rem;
     font-weight: map-get($visby-weights, 'regular');
-    letter-spacing: 0.15em;
-    margin-bottom: 4rem;
+    letter-spacing: 0.1em;
     color: $black;
-    padding: 1.5rem 4rem;
+    padding: 1rem 3rem;
     border: 2px solid $black;
     border-radius: 50px;
     display: inline-block;
     text-transform: uppercase;
   }
 
-  &__line {
-    width: 100%;
-    max-width: 1400px;
-    height: 3px;
-    background-color: map-get($colors, 'halo');
-    margin: 0 auto;
-    transform-origin: center;
-  }
-
   &__carousel {
     position: relative;
-    max-width: 1200px;
+    max-width: 1400px;
     margin: 0 auto;
     padding: 0 2rem;
     opacity: 0;
   }
 
   &__brands {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 2rem;
-    justify-content: center;
-    align-items: center;
-    min-height: 400px;
+    justify-items: center;
+
+    // Cuando solo hay un proyecto, centrarlo
+    &--single {
+      grid-template-columns: 1fr;
+      max-width: 500px;
+      margin: 0 auto;
+    }
 
     @include responsive(tablet) {
-      gap: 1.5rem;
-      min-height: 350px;
+      grid-template-columns: 1fr;
+      max-width: 400px;
+      margin: 0 auto;
     }
 
     @include responsive(mobile) {
-      flex-direction: column;
-      gap: 2rem;
-      min-height: auto;
+      grid-template-columns: 1fr;
+      max-width: 300px;
+      margin: 0 auto;
     }
   }
 
   &__brand {
-    flex: 1;
-    max-width: 350px;
+    width: 100%;
+    max-width: 500px;
     cursor: pointer;
     opacity: 0;
     transform: scale(0.9);
     transition: all $transition-base;
-    height: 400px;
-
-    @include responsive(tablet) {
-      height: 350px;
-    }
-
-    @include responsive(mobile) {
-      width: 100%;
-      max-width: 300px;
-      height: 300px;
-    }
 
     &:hover {
       .proyectos__brand-container {
@@ -88,8 +74,7 @@
       }
 
       .proyectos__brand-bg {
-        transform: scale(1.1);
-        filter: brightness(1.2);
+        transform: scale(1.05);
       }
 
       .proyectos__brand-overlay {
@@ -101,11 +86,16 @@
   &__brand-container {
     position: relative;
     width: 100%;
-    height: 100%;
+    padding-bottom: 120%; // Aspect ratio 5:6
     border-radius: $radius-md;
     overflow: hidden;
     transition: all $transition-base;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    @include responsive(mobile) {
+      padding-bottom: 140%; // Más alto en móvil
+      border-radius: $radius-lg;
+    }
   }
 
   &__brand-bg {
@@ -129,7 +119,7 @@
     background: linear-gradient(
       to bottom,
       rgba(0, 0, 0, 0.2) 0%,
-      rgba(0, 0, 0, 0.6) 100%
+      rgba(0, 0, 0, 0.7) 100%
     );
     opacity: 0.7;
     transition: opacity $transition-base;
@@ -137,22 +127,25 @@
 
   &__brand-content {
     position: absolute;
-    top: 0;
+    bottom: 0;
     left: 0;
     width: 100%;
-    height: 100%;
+    padding: 3rem 2rem;
     @include flex-center;
     z-index: 2;
-    padding: 2rem;
+
+    @include responsive(mobile) {
+      padding: 2rem 1.5rem;
+    }
   }
 
   &__brand-logo {
     max-width: 180px;
-    max-height: 120px;
+    max-height: 100px;
     width: auto;
     height: auto;
     object-fit: contain;
-    filter: brightness(0) invert(1); // Asegura que los logos sean blancos
+    filter: brightness(0) invert(1); // Asegura que el logo sea blanco
     opacity: 0.95;
     transition: all $transition-base;
 
@@ -161,13 +154,8 @@
       opacity: 1;
     }
 
-    @include responsive(tablet) {
-      max-width: 150px;
-      max-height: 100px;
-    }
-
     @include responsive(mobile) {
-      max-width: 120px;
+      max-width: 150px;
       max-height: 80px;
     }
   }

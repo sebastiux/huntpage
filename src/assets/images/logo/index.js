@@ -1,53 +1,52 @@
 // src/assets/images/logo/index.js
-// Simple individual imports and exports
 
-// Import all logos
-import astonMartinLogoBlanco from './Aston Martin_Logo_Blanco.png';
-import astonMartinLogoNegro from './Aston martin_logo_negro.png';
-import commandoLogo from './Commando_Logo.png';
-import cybexLogo from './Cybex_Logo.png';
-import dodgeLogo from './Dodge_Logo.png';
-import donJulioLogo from './Don Julio_Logo.png';
-import fordLogo from './Ford.png';
-import haloLogoBlanco from './HALO_logo blanco.png';
-import haloLogoNegro from './HALOlogo_negro (1).png';
+// Logo de H Group
 import hgroupNegro from './Hgroup_negro.png';
-import highLifeLogo from './HighLife_ logo.png';
-import honorLogoNegro from './Honor_Logo_Negro.png';
-import kavakLogo from './Kavak logo.png';
-import lamborghiniLogoBlanco from './Lamborghini Logo_Blanco.png';
-import lamborghiniLogoNegro from './Lamborghini_logo negro.png';
-import mgLogo from './MG_Logo.png';
-import omodaLogo from './Omoda logo.png';
-import steveMaddenLogoNegro from './SteveMadden_Logo_negro.png';
-import yvesRocherBlanco from './Yves Rocher_Logo_Blanco.png';
-import yvesRocherNegro from './Yves Rocher-Logo_Negro.png';
-import zeekrBlanco from './Zeekr_Logo_Blanco.png';
-import zeekrNegro from './Zeekr_Logo_Negro.png';
 
+// Logos de HUNT
+import huntLogoNegro from './HUNTlogo_negro (1).png';
+import huntLogoBlanco from './HUNTlogo_Blanco.png';
 
-// Export all logos individually
+// Logos de clientes - versiones blanco y negro
+import honorLogoNegro from './HonorlogoNegro (1).png';
+import honorLogoBlanco from './HonoslogoBlanco (1).png';
+
+import malayerbaLogoBlanco from './MalayerbalogoBlanco (1).png';
+import malayerbaLogoNegro from './MalayerbalogoNEGRO (1).png';
+
+import sheinLogoNegro from './SheinlogoNegro (1).png';
+
+import volvoLogoBlanco from './VolvoLogoBlanco.png';
+import volvoLogoNegro from './VolvoLogoNegro .png';
+
+import xileChileLogoBlanco from './Xile.ChileLogoBlanco.png';
+import xileChileLogoNegro from './Xile.ChileLogoNegro.png';
+
+// Exportar todos los logos
 export {
-  astonMartinLogoBlanco,
-  astonMartinLogoNegro,
-  commandoLogo,
-  cybexLogo,
-  dodgeLogo,
-  donJulioLogo,
-  fordLogo,
-  haloLogoBlanco,
-  haloLogoNegro,
+  // H Group
   hgroupNegro,
-  highLifeLogo,
+  
+  // HUNT
+  huntLogoNegro,
+  huntLogoBlanco,
+  
+  // Honor
   honorLogoNegro,
-  kavakLogo,
-  lamborghiniLogoBlanco,
-  lamborghiniLogoNegro,
-  mgLogo,
-  omodaLogo,
-  steveMaddenLogoNegro,
-  yvesRocherBlanco,
-  yvesRocherNegro,
-  zeekrBlanco,
-  zeekrNegro
+  honorLogoBlanco,
+  
+  // Malayerba
+  malayerbaLogoBlanco,
+  malayerbaLogoNegro,
+  
+  // Shein
+  sheinLogoNegro,
+  
+  // Volvo
+  volvoLogoBlanco,
+  volvoLogoNegro,
+  
+  // Xile Chile
+  xileChileLogoBlanco,
+  xileChileLogoNegro
 };
